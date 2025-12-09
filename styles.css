@@ -1,0 +1,235 @@
+:root {
+  --bg: #f6f8fa;
+  --card: #ffffff;
+  --accent: #3b82f6;
+  --muted: #6b7280;
+  --danger: #ef4444;
+  --success: #10b981;
+  --radius: 10px;
+  --shadow: 0 6px 18px rgba(17, 24, 39, 0.06);
+  --max-width: 720px;
+  --gap: 12px;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: linear-gradient(180deg, var(--bg), #fff);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 48px 16px;
+  color: #111827;
+}
+
+.app {
+  width: 100%;
+  max-width: var(--max-width);
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.app-title {
+  margin: 0 0 12px 0;
+  font-size: 1.4rem;
+  letter-spacing: 0.2px;
+}
+
+.task-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.task-input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+}
+
+.task-input:focus {
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.08);
+  border-color: var(--accent);
+}
+
+.add-btn {
+  padding: 10px 14px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-btn:hover {
+  filter: brightness(0.98);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.task-count {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+}
+
+.filter-btn {
+  background: transparent;
+  border: 1px solid #e6e9ee;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.filter-btn.active {
+  background: rgba(59, 130, 246, 0.1);
+  color: var(--accent);
+  border-color: rgba(59, 130, 246, 0.2);
+}
+
+.clear-btn {
+  background: transparent;
+  border: none;
+  color: var(--danger);
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.task-item {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #f1f5f9;
+  background: linear-gradient(180deg, #fff, #fbfdff);
+}
+
+.task-item .label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.task-text {
+  font-size: 1rem;
+  color: #0f172a;
+  word-break: break-word;
+  cursor: default;
+  user-select: text;
+}
+
+.task-text.completed {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.icon-btn {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+}
+
+.icon-btn:hover {
+  background: #f3f4f6;
+}
+
+.checkbox {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #d1d5db;
+  border-radius: 6px;
+  background: white;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.checkbox.checked {
+  border-color: var(--success);
+  background: var(--success);
+}
+
+small.meta {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-top: 4px;
+}
+
+/* Edit input inside list */
+.edit-input {
+  font-size: 1rem;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #e5e7eb;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.edit-input:focus {
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.08);
+  border-color: var(--accent);
+}
+
+.empty-note {
+  color: var(--muted);
+  padding: 10px;
+  text-align: center;
+  border-radius: 8px;
+  border: 1px dashed #eef2f7;
+  background: #fbfdff;
+}
+
+/* small screens */
+@media (max-width: 520px) {
+  .controls {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .filters {
+    order: 2;
+  }
+}
